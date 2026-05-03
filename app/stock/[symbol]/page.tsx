@@ -14,7 +14,7 @@ import { fetchIndianStockInsights, fetchPredictions } from "@/lib/api";
 export default function StockSymbolPage() {
   const { user, loading: sessionLoading } = useSession();
   const params = useParams<{ symbol: string }>();
-  const symbol = decodeURIComponent(params.symbol ?? "AAPL").toUpperCase();
+  const symbol = decodeURIComponent(params.symbol ?? "GOLDBEES").toUpperCase();
 
   const predictionsQuery = useQuery({
     queryKey: ["predictions", symbol],

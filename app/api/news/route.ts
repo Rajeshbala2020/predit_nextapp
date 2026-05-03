@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export async function GET(req: NextRequest) {
-  const symbol = (req.nextUrl.searchParams.get("symbol") ?? "AAPL").toUpperCase();
+  const symbol = (req.nextUrl.searchParams.get("symbol") ?? "GOLDBEES").toUpperCase();
   const now = new Date().toISOString();
 
   const payload = [

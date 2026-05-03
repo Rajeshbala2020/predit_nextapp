@@ -3,13 +3,18 @@
 import type { User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 
-import { createClient } from "@/utils/supabase/client";
+import { createClient, isSupabaseBrowserConfigured } from "@/utils/supabase/client";
 
 export function useSession() {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (!isSupabaseBrowserConfigured()) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
     const supabase = createClient();
     let cancelled = false;
 

@@ -10,7 +10,7 @@ interface StockStore {
 }
 
 export const useStockStore = create<StockStore>((set) => ({
-  symbol: "AAPL",
+  symbol: "GOLDBEES",
   setSymbol: (symbol) => set({ symbol: symbol.toUpperCase() }),
   toastMessage: null,
   setToastMessage: (msg) => set({ toastMessage: msg }),
