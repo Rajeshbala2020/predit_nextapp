@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #eef4ff;
+  --foreground: #111827;
 }
 
 @theme inline {
@@ -12,15 +12,163 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.dark {
+  --background: #070a13;
+  --foreground: #f4f4f5;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
+  background:
+    linear-gradient(135deg, rgba(224, 242, 254, 0.92) 0%, rgba(238, 242, 255, 0.94) 42%, rgba(236, 253, 245, 0.82) 100%),
+    radial-gradient(circle at 10% 10%, rgba(79, 70, 229, 0.14), transparent 34%),
+    radial-gradient(circle at 88% 12%, rgba(20, 184, 166, 0.16), transparent 30%),
+    var(--background);
+  background-attachment: fixed;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  font-size: 15px;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.dark body {
+  background:
+    linear-gradient(135deg, rgba(15, 23, 42, 0.96) 0%, rgba(24, 24, 27, 0.98) 48%, rgba(6, 78, 59, 0.5) 100%),
+    radial-gradient(circle at 12% 8%, rgba(99, 102, 241, 0.22), transparent 32%),
+    radial-gradient(circle at 90% 10%, rgba(45, 212, 191, 0.14), transparent 28%),
+    var(--background);
+}
+
+::selection {
+  background: rgba(79, 70, 229, 0.22);
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.content-shell {
+  width: 100%;
+  margin-inline: auto;
+  padding: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .content-shell {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .content-shell {
+    width: 75vw;
+    max-width: 1500px;
+    padding-inline: 0;
+  }
+}
+
+.glass-card {
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 18px 48px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.dark .glass-card {
+  border-color: rgba(63, 63, 70, 0.72);
+  background: rgba(24, 24, 27, 0.78);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.28);
+}
+
+.surface-card {
+  border: 1px solid rgba(226, 232, 240, 0.96);
+  background: rgba(255, 255, 255, 0.94);
+  box-shadow: 0 12px 30px rgba(15, 23, 42, 0.065);
+}
+
+.dark .surface-card {
+  border-color: rgba(63, 63, 70, 0.78);
+  background: rgba(24, 24, 27, 0.86);
+  box-shadow: 0 16px 42px rgba(0, 0, 0, 0.24);
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: rgba(226, 232, 240, 0.76);
+}
+
+.skeleton-line {
+  height: 0.75rem;
+  border-radius: 999px;
+  background: rgba(203, 213, 225, 0.78);
+}
+
+.dark .skeleton-line {
+  background: rgba(63, 63, 70, 0.9);
+}
+
+.button-spinner {
+  display: inline-block;
+  width: 1rem;
+  height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+  border-top-color: white;
+  border-radius: 999px;
+  animation: spin 0.8s linear infinite;
+}
+
+.menu-popover {
+  animation: menuIn 130ms ease-out;
+  transform-origin: top right;
+}
+
+.skeleton::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.58), transparent);
+  animation: shimmer 1.25s infinite;
+}
+
+.dark .skeleton {
+  background: rgba(39, 39, 42, 0.82);
+}
+
+.dark .skeleton::after {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
